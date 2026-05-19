@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Matias Nasrala — Desarrollador de software, Odoo 15 y Python. Mendoza, Argentina." />
+  <title>Matias Nasrala — Desarrollador · Odoo &amp; Python</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --bg-elevated: #131820;
+      --surface: #1a2130;
+      --border: #2a3344;
+      --text: #e8ecf4;
+      --muted: #8b95a8;
+      --accent: #3dd6c3;
+      --accent-dim: #2a9d8f;
+      --accent-glow: rgba(61, 214, 195, 0.12);
+      --radius: 14px;
+      --font-body: "DM Sans", system-ui, sans-serif;
+      --font-display: "Instrument Sans", "DM Sans", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1.25rem 4rem;
+    }
+    .hero {
+      position: relative;
+      padding: 3.5rem 0 3rem;
+      margin: 0 -1.25rem 2.5rem;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -20%, var(--accent-glow), transparent),
+        linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.35;
+      mask-image: linear-gradient(180deg, transparent, black 120px, black calc(100% - 40px), transparent);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 2.65rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 0 0 0.5rem;
+      color: var(--text);
+    }
+    .hero .lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 36rem;
+      margin: 0 0 1.5rem;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.75rem;
+    }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .chip-accent {
+      border-color: var(--accent-dim);
+      background: rgba(61, 214, 195, 0.08);
+      color: var(--accent);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%);
+      color: var(--bg);
+      box-shadow: 0 4px 24px rgba(61, 214, 195, 0.25);
+    }
+    .btn-primary:hover { box-shadow: 0 6px 28px rgba(61, 214, 195, 0.35); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--muted); background: var(--surface); }
+    .hero-links {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      font-size: 0.88rem;
+    }
+    .hero-links a { color: var(--muted); }
+    .hero-links a:hover { color: var(--accent); }
+    section { margin-bottom: 2.75rem; }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin: 0 0 1rem;
+    }
+    .about {
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 52rem;
+    }
+    .about strong { color: var(--text); font-weight: 600; }
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      transition: border-color 0.2s ease;
+    }
+    .card:hover { border-color: #3d4a5f; }
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin: 0 0 0.25rem;
+      font-weight: 700;
+    }
+    .card .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .project-card .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-dim);
+      margin-bottom: 0.5rem;
+    }
+    .card-link { margin-top: 0.85rem; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+    @media (max-width: 520px) {
+      .hero { padding-top: 2.25rem; }
+      .cta-row { flex-direction: column; align-items: stretch; }
+      .btn { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner wrap">
+      <span class="badge">Portfolio &amp; CV</span>
+      <h1>Matias Nasrala</h1>
+      <p class="lead">Desarrollador de software · <strong style="color: var(--text); font-weight: 600;">Odoo 15</strong> y <strong style="color: var(--text); font-weight: 600;">Python</strong> · Perfil full stack orientado a negocio · Mendoza, Argentina</p>
+      <div class="chips" aria-label="Stack principal">
+        <span class="chip chip-accent">Odoo 15</span>
+        <span class="chip">Python</span>
+        <span class="chip">PostgreSQL</span>
+        <span class="chip">Docker</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">REST / XML-RPC</span>
+        <span class="chip">Git · GitHub</span>
+        <span class="chip">Scrum</span>
+        <span class="chip">WordPress</span>
+        <span class="chip">Vercel</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="cv-matias-nasrala.pdf" download>Descargar CV (PDF)</a>
+        <a class="btn btn-ghost" href="cv-matias-nasrala.html">Ver CV completo (HTML)</a>
+      </div>
+      <div class="hero-links">
+        <a href="mailto:matiasnasrala@gmail.com">matiasnasrala@gmail.com</a>
+        <a href="https://www.linkedin.com/in/matias-nasrala/">LinkedIn</a>
+        <a href="https://github.com/Nmatias88">GitHub</a>
+        <span>Tel. +54 9 261 466-6932</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="about-h">
+      <h2 class="section-title" id="about-h">Sobre mí</h2>
+      <p class="about">
+        Licenciado en Administración con experiencia previa en gestión operativa. Desde 2023 desarrollo en entornos ágiles sobre <strong>Odoo 15</strong> con <strong>Python</strong>, <strong>PostgreSQL</strong> y <strong>Docker Compose</strong>, incluyendo <strong>l10n_ar</strong>, para un <strong>broker de seguros</strong> (pólizas, cotizaciones, CRM, contabilidad y web). Priorizo código mantenible, integraciones por API y trabajo en equipo con tickets, Scrum y Slack.
+      </p>
+    </section>
+
+    <section aria-labelledby="role-h">
+      <h2 class="section-title" id="role-h">Rol actual</h2>
+      <article class="card">
+        <h3>Software Developer — BQB Seguros</h3>
+        <p class="meta">mayo 2023 — actualidad · Mendoza</p>
+        <p>Módulos personalizados (modelos, vistas XML, controladores, security, reportes), integración con CRM y stack web; <em>queue_job</em> (OCA), PWA y entorno documentado con Docker. El detalle completo está en el CV.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="projects-h">
+      <h2 class="section-title" id="projects-h">Proyectos y código</h2>
+      <div class="grid-cards">
+        <article class="card project-card">
+          <span class="tag">GitHub</span>
+          <h3>Perfil y repositorios</h3>
+          <p class="meta">Nmatias88</p>
+          <p>Proyectos de formación, forks de estudio (Odoo, Docker) y trabajo grupal. Ideal para ver evolución y estilo de commits.</p>
+          <p class="card-link"><a href="https://github.com/Nmatias88">github.com/Nmatias88 →</a></p>
+        </article>
+        <article class="card project-card">
+          <span class="tag">WordPress</span>
+          <h3>Vinculat</h3>
+          <p class="meta">Sitio en producción</p>
+          <p>Sitio institucional en <strong>WordPress</strong> en producción: estructura, contenidos y despliegue.</p>
+          <p class="card-link"><a href="https://vinculat.com.ar/" rel="noopener noreferrer" target="_blank">vinculat.com.ar →</a></p>
+        </article>
+        <article class="card project-card">
+          <span class="tag">Vercel</span>
+          <h3>José Luis — Tapicería (Mendoza)</h3>
+          <p class="meta">Sitio público · despliegue en Vercel</p>
+          <p>Sitio para tapicería industrial en Mendoza: catálogo, servicios, contacto y enlaces a WhatsApp y mapas.</p>
+          <p class="card-link"><a href="https://joseluistapiceria.vercel.app/" rel="noopener noreferrer" target="_blank">joseluistapiceria.vercel.app →</a></p>
+        </article>
+        <article class="card project-card">
+          <span class="tag">Frontend</span>
+          <h3>Proyecto grupal Pokémon</h3>
+          <p class="meta">HTML · GitHub Pages</p>
+          <p>Ejercicio colaborativo con despliegue estático; muestra base en maquetación y trabajo en equipo.</p>
+          <p class="card-link"><a href="https://github.com/Nmatias88/proyectoGrupalPokemon">Ver repositorio →</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>CV formal: <a href="cv-matias-nasrala.html">HTML</a> · <a href="cv-matias-nasrala.pdf">PDF</a></span>
+    <span>Carpeta local del portfolio</span>
+    <p style="flex-basis: 100%; margin: 0.75rem 0 0; font-size: 0.78rem; line-height: 1.45; color: var(--muted); max-width: 48rem;">
+      Los enlaces al CV son <strong>relativos</strong>: solo funcionan si quien abre esta página tiene en la <strong>misma carpeta</strong> los archivos <code>cv-matias-nasrala.html</code> y <code>cv-matias-nasrala.pdf</code> (por ejemplo compartiendo un <strong>ZIP</strong> con los tres archivos o subiendo <strong>toda la carpeta</strong> a GitHub Pages, Netlify, Vercel, etc.). Si subís solo <code>index.html</code> a Google Drive u otro sitio, el resto de archivos no va a estar ahí y los enlaces fallan.
+    </p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Matias Nasrala</title>
+  <style>
+    :root {
+      --ink: #1a1d24;
+      --muted: #5c6370;
+      --accent: #0d6e6e;
+      --accent-soft: #e8f4f4;
+      --border: #e2e5ea;
+      --bg: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 15px; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.45;
+    }
+    .page {
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 14mm 18mm 16mm;
+    }
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .tagline {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .contact {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .contact a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .contact a:hover { text-decoration: underline; }
+    h2 {
+      margin: 18px 0 8px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    h2:first-of-type { margin-top: 0; }
+    .summary {
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin: 0;
+      text-align: justify;
+      hyphens: auto;
+    }
+    .job {
+      margin-bottom: 14px;
+    }
+    .job:last-child { margin-bottom: 0; }
+    .job-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+      margin-bottom: 4px;
+    }
+    .job-title { font-weight: 700; font-size: 0.95rem; }
+    .job-company { font-weight: 600; color: var(--ink); }
+    .job-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .job-place { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+    ul {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+    li { margin-bottom: 4px; font-size: 0.88rem; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 24px;
+    }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .skills-block {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 6px;
+    }
+    .skill-row {
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+    }
+    .skill-row:last-child { margin-bottom: 0; }
+    .skill-label {
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-block;
+      min-width: 7.5rem;
+    }
+    .edu-item, .cert-list {
+      font-size: 0.86rem;
+      margin-bottom: 8px;
+    }
+    .edu-item strong { display: block; }
+    .muted { color: var(--muted); font-size: 0.8rem; }
+    @media print {
+      html { font-size: 13px; }
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .page { max-width: none; padding: 10mm 14mm; }
+      a[href^="http"]::after { content: ""; }
+      .job { break-inside: avoid; }
+      h2 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Matias Nasrala</h1>
+      <p class="tagline">Desarrollador de software · Odoo 15 · Python · Perfil full stack orientado a negocio</p>
+      <div class="contact">
+        <span>Mendoza, Argentina</span>
+        <span>Tel.: +54 9 261 466-6932</span>
+        <span><a href="mailto:matiasnasrala@gmail.com">matiasnasrala@gmail.com</a></span>
+        <span><a href="https://www.linkedin.com/in/matias-nasrala/">linkedin.com/in/matias-nasrala</a></span>
+        <span><a href="https://github.com/Nmatias88">github.com/Nmatias88</a></span>
+      </div>
+    </header>
+
+    <section aria-labelledby="h-resumen">
+      <h2 id="h-resumen">Resumen profesional</h2>
+      <p class="summary">
+        Licenciado en Administración con trayectoria en gestión operativa y financiera que desde 2023 se desempeña como desarrollador en entornos ágiles. Desarrollo y mantengo funcionalidades en <strong>Odoo 15</strong> (manifiestos 15.0.x) con <strong>Python</strong>, <strong>PostgreSQL</strong> y entorno en <strong>Docker / Docker Compose</strong>, incluyendo <strong>localización Argentina (l10n_ar)</strong>, para una plataforma de <strong>broker de seguros</strong>: pólizas, cotizaciones, comisiones, CRM, ventas, contabilidad y sitio web. Combino criterio funcional con código limpio, integraciones por <strong>API REST</strong>, trabajo con tickets, <strong>Scrum</strong>, <strong>Git</strong>/<strong>GitHub</strong> y <strong>Slack</strong>. Busco seguir creciendo como desarrollador full stack con foco en Odoo y Python.
+      </p>
+    </section>
+
+    <section aria-labelledby="h-exp">
+      <h2 id="h-exp">Experiencia laboral</h2>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <span class="job-title">Software Developer</span>
+            <span class="job-company"> — BQB Seguros</span>
+          </div>
+          <span class="job-meta">mayo 2023 — actualidad</span>
+        </div>
+        <div class="job-place">Mendoza, Argentina</div>
+        <ul>
+          <li>Desarrollo y mantenimiento de <strong>módulos personalizados en Odoo 15</strong> para operación de seguros: modelos Python, vistas XML, controladores, <strong>security</strong>, reportes y estáticos; herencia de modelos estándar según reglas de negocio.</li>
+          <li>Módulo central de <strong>broker</strong>: pólizas, cotizaciones y comisiones; integración con <strong>CRM</strong>, ventas, contabilidad, <strong>website</strong>, proyecto, RRHH y colas.</li>
+          <li>Tareas en segundo plano con <strong>queue_job</strong> (OCA) y <em>cron</em>; sitio web, estilos, responsive y <strong>PWA</strong> (módulos web asociados).</li>
+          <li>Entorno <strong>Docker Compose</strong> y <strong>PostgreSQL</strong>; automatización vía <strong>XML-RPC</strong> en scripts; uso de librerías según necesidad del código (<em>pandas</em>, <em>openpyxl</em>, <em>paramiko</em>/SFTP, <em>ijson</em>, APIs Google, Bugsnag, <em>openupgradelib</em> en contexto de migraciones).</li>
+          <li>Ecosistema del producto documentado en el repo: automatización con <strong>n8n</strong>; conversaciones con <strong>Chatwoot</strong> orientadas a tickets y datos en Odoo.</li>
+          <li>Metodología <strong>Scrum</strong>, tickets, <strong>GitHub</strong> (despliegue y CI según documentación del repositorio) y comunicación en <strong>Slack</strong>.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <span class="job-title">Jefe de administración</span>
+            <span class="job-company"> — Club Atlético Gimnasia y Esgrima</span>
+          </div>
+          <span class="job-meta">dic. 2015 — abr. 2023</span>
+        </div>
+        <div class="job-place">Mendoza, Argentina</div>
+        <ul>
+          <li>Gestión integral: facturación, cobranzas, caja y conciliaciones; informes de gestión de socios con análisis de movimientos y resultados.</li>
+          <li>Uso avanzado de <strong>Excel</strong> y tratamiento de datos; inventarios, logística y coordinación de equipos; optimización de procesos administrativos.</li>
+          <li>Base sólida en <strong>orientación a resultados</strong>, atención al detalle y visión de negocio que hoy aporta al diseño de soluciones de software.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <span class="job-title">Administrativo de oficina</span>
+            <span class="job-company"> — Sociedad Española de Socorros Mutuos y Beneficencia</span>
+          </div>
+          <span class="job-meta">ago. 2015 — nov. 2015</span>
+        </div>
+        <div class="job-place">Mendoza, Argentina</div>
+        <ul>
+          <li>Tareas administrativas y de soporte en oficina.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <span class="job-title">Pasantías rentadas</span>
+            <span class="job-company"> — Denver S.A.</span>
+          </div>
+          <span class="job-meta">jun. 2015 — sept. 2015</span>
+        </div>
+        <div class="job-place">Mendoza, Argentina</div>
+      </article>
+    </section>
+
+    <section aria-labelledby="h-proj">
+      <h2 id="h-proj">Proyectos web destacados</h2>
+      <ul class="cert-list">
+        <li><strong>Vinculat</strong> — sitio institucional en <strong>WordPress</strong> en producción: <a href="https://vinculat.com.ar/">https://vinculat.com.ar/</a></li>
+        <li><strong>José Luis — Tapicería</strong> (Mendoza) — sitio público con catálogo y contacto, desplegado en <strong>Vercel</strong>: <a href="https://joseluistapiceria.vercel.app/">https://joseluistapiceria.vercel.app/</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-tech">
+      <h2 id="h-tech">Competencias técnicas</h2>
+      <div class="skills-block">
+        <div class="skill-row"><span class="skill-label">Odoo 15</span> Modelos, vistas XML, controladores HTTP, <em>security</em>, reportes, <em>static</em>; herencia de modelos estándar; <strong>l10n_ar</strong>; <strong>queue_job</strong> (OCA) y cron.</div>
+        <div class="skill-row"><span class="skill-label">Stack</span> Python, PostgreSQL, <strong>Docker / Docker Compose</strong>, JavaScript, HTML, CSS, XML.</div>
+        <div class="skill-row"><span class="skill-label">Integraciones</span> APIs REST (clientes en servicios); <strong>XML-RPC</strong> para scripts de automatización.</div>
+        <div class="skill-row"><span class="skill-label">Librerías</span> pandas (CSV), openpyxl (Excel), paramiko (SFTP), ijson; APIs Google; Bugsnag; openupgradelib (migraciones), según proyecto.</div>
+        <div class="skill-row"><span class="skill-label">Ecosistema</span> n8n (automatizaciones / flujos), Chatwoot (conversaciones hacia tickets o datos en Odoo).</div>
+        <div class="skill-row"><span class="skill-label">Complemento</span> Git, Linux, <strong>Flask</strong> (formación y proyectos), MySQL, <strong>WordPress</strong> y <strong>Vercel</strong> (sitios en producción), Scrum, GitHub.</div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section aria-labelledby="h-edu">
+        <h2 id="h-edu">Formación académica</h2>
+        <div class="edu-item">
+          <strong>Licenciatura en Administración</strong>
+          <span class="muted">Universidad Nacional de Cuyo — Mendoza, Argentina</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-lang">
+        <h2 id="h-lang">Idiomas</h2>
+        <ul>
+          <li>Español: nativo.</li>
+          <li>Inglés: nivel profesional de trabajo (<em>professional working proficiency</em>).</li>
+          <li>Portugués: básico.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section aria-labelledby="h-cert">
+      <h2 id="h-cert">Certificaciones y cursos</h2>
+      <ul class="cert-list">
+        <li>Full stack Python — Gobierno de la Ciudad de Buenos Aires.</li>
+        <li>Python avanzado y Python esencial — LinkedIn Learning.</li>
+        <li>JavaScript Engine (V8) y el navegador — Platzi.</li>
+        <li>Curso introductorio de programación — Plataforma 5 (Coding Bootcamp).</li>
+        <li>Publicidad en redes sociales — certificación registrada en perfil profesional.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
